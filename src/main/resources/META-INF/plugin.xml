@@ -1,0 +1,41 @@
+<idea-plugin>
+    <id>com.claudefollow.claude-follow</id>
+    <name>Claude Follow</name>
+    <vendor>Claude Code</vendor>
+    <description><![CDATA[
+        Follow Claude Code as it navigates and writes code in real-time.<br/>
+        <ul>
+            <li>Auto-opens files as Claude edits or creates them</li>
+            <li>Scrolls to the first changed line</li>
+            <li>Highlights added (green) and modified (yellow) lines, fades after 5s</li>
+            <li>Toggle via the status bar widget or <b>Ctrl+Alt+Shift+F</b></li>
+        </ul>
+        Enable follow mode, then run Claude Code in your terminal — the IDE will mirror every change.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.claudefollow.FollowModeService"/>
+        <statusBarWidgetFactory
+            id="ClaudeFollowWidget"
+            implementation="com.claudefollow.ClaudeFollowStatusWidgetFactory"
+            order="after positionWidget"/>
+        <notificationGroup id="Claude Follow" displayType="BALLOON"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener class="com.claudefollow.ClaudeProjectListener"
+                  topic="com.intellij.openapi.project.ProjectManagerListener"/>
+    </applicationListeners>
+
+    <actions>
+        <action id="ClaudeFollow.Toggle"
+                class="com.claudefollow.ToggleFollowModeAction"
+                text="Toggle Claude Follow"
+                description="Toggle following Claude Code file changes in real-time">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift F"/>
+        </action>
+    </actions>
+</idea-plugin>
