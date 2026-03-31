@@ -7,10 +7,11 @@
         <ul>
             <li>Auto-opens files as Claude edits or creates them</li>
             <li>Scrolls to the first changed line</li>
-            <li>Highlights added (green) and modified (yellow) lines, fades after 5s</li>
+            <li>Highlights added (green) and modified (yellow) lines, configurable fade duration</li>
             <li>Toggle via the status bar widget or <b>Ctrl+Alt+Shift+F</b></li>
+            <li>Follow mode state and highlight duration persist across IDE restarts</li>
         </ul>
-        Enable follow mode, then run Claude Code in your terminal — the IDE will mirror every change.
+        Configure via <b>Settings → Tools → Claude Follow</b>.
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
@@ -22,6 +23,11 @@
             implementation="com.claudefollow.ClaudeFollowStatusWidgetFactory"
             order="after positionWidget"/>
         <notificationGroup id="Claude Follow" displayType="BALLOON"/>
+        <applicationConfigurable
+            parentId="tools"
+            instance="com.claudefollow.ClaudeFollowConfigurable"
+            id="com.claudefollow.settings"
+            displayName="Claude Follow"/>
     </extensions>
 
     <applicationListeners>

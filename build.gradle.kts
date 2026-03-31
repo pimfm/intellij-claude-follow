@@ -27,18 +27,6 @@ tasks {
     }
     patchPluginXml {
         sinceBuild.set("241")
-        untilBuild.set("251.*")
+        untilBuild.set("253.*")
     }
-}
-tform {
-    pluginConfiguration {
-        id = "com.claudefollow.claude-follow"
-        name = "Claude Follow"
-        version = "1.0.0"
-        ideaVersion {
-            sinceBuild = "241"
-            untilBuild = "251.*"
-        }
-    }
-    buildSearchableOptions = false
 }

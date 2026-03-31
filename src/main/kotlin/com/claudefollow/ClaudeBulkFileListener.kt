@@ -156,7 +156,7 @@ class ClaudeBulkFileListener(private val project: Project) : BulkFileListener {
             h.errorStripeTooltip = TOOLTIP
         }
 
-        // Fade highlights after 5 seconds
+        val duration = FollowModeService.getInstance().highlightDurationSeconds.toLong()
         AppExecutorUtil.getAppScheduledExecutorService().schedule({
             ApplicationManager.getApplication().invokeLater {
                 if (!editor.isDisposed) {
@@ -165,7 +165,7 @@ class ClaudeBulkFileListener(private val project: Project) : BulkFileListener {
                         .forEach { markup.removeHighlighter(it) }
                 }
             }
-        }, 5, TimeUnit.SECONDS)
+        }, duration, TimeUnit.SECONDS)
     }
 
     companion object {
